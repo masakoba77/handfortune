@@ -107,7 +107,36 @@
     return { scores, mask };
   }
 
-  const api = { ZONES, analyzePalm, extractDarkMask };
+  /**
+   * 手のひら側がカメラを向いているかを判定する。
+   * lm: MediaPipe の手のランドマーク(正規化座標, 映像は反転していない元の向き)
+   * label: MediaPipe の handedness ('Left' / 'Right')
+   *
+   * MediaPipe の handedness は「鏡写しの映像」を前提にしているため、
+   * 反転していない映像では 'Left' が実際の右手を指します。
+   */
+  function isPalmFacing(lm, label) {
+    const W = lm[0], I = lm[5], P = lm[17]; // 手首・人差し指の付け根・小指の付け根
+    const cross = (I.x - W.x) * (P.y - W.y) - (I.y - W.y) * (P.x - W.x);
+    // 実際の右手の手のひら側は、画面上で親指が右に来るため cross < 0 になる
+    const isActualRight = label === 'Left';
+    return isActualRight ? cross < 0 : cross > 0;
+  }
+
+  /**
+   * 指が十分に開いているかを判定する。
+   * 指先の平均距離が手のひらの長さ(手首〜中指の付け根)の 1.5 倍より大きければ開いている。
+   */
+  function isHandOpen(lm) {
+    const W = lm[0];
+    const palmLen = Math.hypot(lm[9].x - W.x, lm[9].y - W.y);
+    if (palmLen === 0) return false;
+    const tips = [8, 12, 16, 20];
+    const avg = tips.reduce((s, i) => s + Math.hypot(lm[i].x - W.x, lm[i].y - W.y), 0) / tips.length;
+    return avg / palmLen > 1.5;
+  }
+
+  const api = { ZONES, analyzePalm, extractDarkMask, isPalmFacing, isHandOpen };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.Palm = api;
 })(typeof self !== 'undefined' ? self : globalThis);
