@@ -158,13 +158,25 @@
   function onResults(results) {
     if (!running) return;
     const lm = results.multiHandLandmarks && results.multiHandLandmarks[0];
+    const label = results.multiHandedness && results.multiHandedness[0] && results.multiHandedness[0].label;
     drawOverlay(lm);
-    lastLandmarks = lm || null;
+    lastLandmarks = null;
     if (!lm) {
       stable = 0;
       setStatus('手をカメラに映してください');
       return;
     }
+    if (!window.Palm.isPalmFacing(lm, label)) {
+      stable = 0;
+      setStatus('手のひら側をカメラに向けてください');
+      return;
+    }
+    if (!window.Palm.isHandOpen(lm)) {
+      stable = 0;
+      setStatus('指を大きく広げてください');
+      return;
+    }
+    lastLandmarks = lm;
     stable++;
     setStatus(`手を検出しました。そのまま止めてください… ${Math.min(stable, STABLE_FRAMES)}/${STABLE_FRAMES}`);
     if (stable >= STABLE_FRAMES && !captured) capture(lm);
@@ -238,7 +250,7 @@
 
   captureBtn.addEventListener('click', () => {
     if (!lastLandmarks) {
-      setStatus('手が見つかりません。手のひらを映し直してください');
+      setStatus('手のひら側を、指を広げて映してください');
       return;
     }
     if (!captured) capture(lastLandmarks);
