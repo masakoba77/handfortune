@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>手相占い</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>手相占い</h1>
+
+    <!-- 1. 開始画面 -->
+    <section id="start" class="panel">
+      <p>カメラに手のひらを映すと、手相の線から占いの結果をお伝えします。</p>
+      <ul class="notes">
+        <li>明るい場所で、手のひらを広げてカメラに向けてください。</li>
+        <li>写真は端末の中だけで処理され、サーバーには送信されません。</li>
+        <li>結果はエンターテインメントとしてお楽しみください。</li>
+      </ul>
+      <button id="startBtn" class="primary">カメラを起動</button>
+      <p id="startError" class="error" hidden></p>
+    </section>
+
+    <!-- 2. 撮影画面 -->
+    <section id="camera" class="panel" hidden>
+      <div class="video-wrap">
+        <video id="video" playsinline muted></video>
+        <canvas id="overlay"></canvas>
+      </div>
+      <p id="status" class="status">カメラを準備しています…</p>
+      <div class="row">
+        <button id="captureBtn" class="secondary">今すぐ撮影</button>
+      </div>
+    </section>
+
+    <!-- 3. 結果画面 -->
+    <section id="result" class="panel" hidden>
+      <div class="result-grid">
+        <div class="palm-box">
+          <canvas id="palmCanvas" width="256" height="256"></canvas>
+        </div>
+        <div>
+          <h2 id="fortuneTitle"></h2>
+          <p id="fortuneSummary" class="summary"></p>
+          <ul id="fortuneLines" class="lines"></ul>
+        </div>
+      </div>
+      <p class="disclaimer">※ 占いは一般的な解釈に基づく娯楽です。結果は参考程度にお楽しみください。</p>
+      <div class="row">
+        <button id="retryBtn" class="primary">もう一度占う</button>
+      </div>
+    </section>
+
+    <!-- 解析用の非表示キャンバス -->
+    <canvas id="work" width="256" height="256" hidden></canvas>
+  </main>
+
+  <!-- MediaPipe Hands(手のランドマーク検出) -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  <script src="palm.js"></script>
+  <script src="fortune.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

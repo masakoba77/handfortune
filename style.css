@@ -1,0 +1,126 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  background: #1f1a2e;
+  color: #f4f0ff;
+  line-height: 1.7;
+}
+
+[hidden] { display: none !important; }
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 1.6rem;
+  letter-spacing: 0.1em;
+  margin: 8px 0 20px;
+}
+
+.panel {
+  background: #2a2440;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.notes {
+  padding-left: 1.2em;
+  color: #cfc7e6;
+  font-size: 0.95rem;
+}
+
+button {
+  font: inherit;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 28px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+button:disabled { opacity: 0.5; cursor: default; }
+button.primary { background: #c7a6ff; color: #1f1a2e; font-weight: bold; }
+button.secondary { background: #3d3560; color: #f4f0ff; }
+
+.row {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+#start .primary { display: block; margin: 16px auto 0; }
+
+.error { color: #ff9aa8; margin-top: 12px; }
+
+/* カメラ映像 */
+.video-wrap {
+  position: relative;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+}
+#video {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: scaleX(-1); /* 鏡のように表示する(解析は元の向きで行う) */
+}
+#overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transform: scaleX(-1);
+}
+
+.status {
+  text-align: center;
+  margin: 14px 0 0;
+  min-height: 1.7em;
+}
+
+/* 結果 */
+.result-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 560px) {
+  .result-grid { grid-template-columns: 240px 1fr; }
+}
+
+.palm-box canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: #000;
+}
+
+#fortuneTitle {
+  margin: 0 0 6px;
+  font-size: 1.3rem;
+  color: #ffd98a;
+}
+.summary { margin: 0 0 12px; color: #e0d9f5; }
+
+.lines { list-style: none; padding: 0; margin: 0; }
+.lines li {
+  border-top: 1px solid #3d3560;
+  padding: 10px 0;
+}
+.lines .line-name { font-weight: bold; color: #c7a6ff; }
+.lines .line-score { font-size: 0.8rem; color: #9d94bf; margin-left: 6px; }
+
+.disclaimer {
+  font-size: 0.8rem;
+  color: #9d94bf;
+  margin-top: 16px;
+}
