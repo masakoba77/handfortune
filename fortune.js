@@ -28,6 +28,12 @@
       normal: '周囲の流れを見ながら、自分に合った道を選べるでしょう。',
       weak:   '進路や方向性がまだ定まっていない時期かもしれません。いろいろな経験が道しるべになります。',
     },
+    marriage: {
+      name: '結婚線',
+      strong: '結婚線がはっきりしており、パートナーとの縁が深い傾向があります。長く続く関係に恵まれやすいでしょう。',
+      normal: '結婚線が見られ、人生の節目で大切な人との縁が結ばれるかもしれません。',
+      weak:   '結婚線は控えめです。焦らず、自分らしく過ごす中で良い出会いが訪れるでしょう。',
+    },
   };
 
   function levelOf(score) {
@@ -52,7 +58,7 @@
    * @returns {{title:string, lines:Array, summary:string}}
    */
   function makeFortune(scores) {
-    const lines = ['heart', 'head', 'life', 'fate'].map((key) => {
+    const lines = ['heart', 'head', 'life', 'fate', 'marriage'].map((key) => {
       const score = scores[key].score;
       const level = levelOf(score);
       return {
