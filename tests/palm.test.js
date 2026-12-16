@@ -86,14 +86,26 @@ test('指を広げた手は開いていると判定し、握った手は開い�
   assert.equal(Palm.isHandOpen(fist), false);
 });
 
-test('占い文は全4本の線と称号・総評を含む', () => {
+test('結婚線は小指側の領域で検出される', () => {
+  const img = makeImage([lineFor(Palm.ZONES.marriage, true)]);
+  const { scores } = Palm.analyzePalm(img, W, H, true);
+  for (const key of ['heart', 'head', 'life', 'fate']) {
+    assert.ok(scores.marriage.score > scores[key].score, `marriage > ${key}`);
+  }
+  assert.ok(scores.marriage.score >= 15, 'marriage score is detectable');
+});
+
+test('占い文は全5本の線と称号・総評を含む', () => {
   const fortune = Fortune.makeFortune({
     heart: { score: 40 },
     head: { score: 20 },
     life: { score: 5 },
     fate: { score: 0 },
+    marriage: { score: 30 },
   });
-  assert.equal(fortune.lines.length, 4);
+  assert.equal(fortune.lines.length, 5);
+  assert.equal(fortune.lines[4].name, '結婚線');
+  assert.equal(fortune.lines[4].level, 'strong');
   assert.equal(fortune.lines[0].level, 'strong');
   assert.equal(fortune.lines[2].level, 'weak');
   assert.equal(fortune.title, '感情豊かで、情に厚いタイプ');

@@ -10,6 +10,7 @@
     head: '#7ad1ff',
     life: '#7aff9c',
     fate: '#ffd27a',
+    marriage: '#ffb3ff',
   };
 
   const $ = (id) => document.getElementById(id);
